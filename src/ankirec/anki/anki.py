@@ -146,7 +146,7 @@ class AnkiconnectActions(SharedValues):
                 "error": "Anki was closed"
             }
 
-    def send_notes_to_anki(self):
+    def send_notes_to_anki(self) -> dict:
         """Adds the contents of notes.json and the folder media to anki itself"""
         if self.anki_open:
 
@@ -156,7 +156,10 @@ class AnkiconnectActions(SharedValues):
 
             if not notes_json:
                 self.warning("No notes found")
-                return
+                return {
+                    "result": None,
+                    "error": "No notes"
+                }
 
             for note in notes_array:
                 note.setdefault("options", {
@@ -183,6 +186,10 @@ class AnkiconnectActions(SharedValues):
 
         else:
             self.warning("Anki is not running!")
+            return {
+                "result": None,
+                "error": "Anki closed"
+            }
 
     def set_port(self, port: int):
         self.port = port
@@ -429,8 +436,10 @@ class AnkiManager(SharedValues):
         note_fields.update(fields or {})
         note_fields.update(kwargs)
 
+        # normalise to a tag-safe source
+        normed_source = Sources.normalise_source_name(source)
 
-        tags = ["ankirec", source]
+        tags = ["ankirec", normed_source]
         tags = [tag for tag in tags if tag] # removes empty tags
 
         note_json = {

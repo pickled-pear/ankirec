@@ -4,3 +4,4 @@
 * Fix logging
 * Add fallbacks if it anki is not open
     * Currently uses ankiconnect to send media, so fails with no anki
+    * I think this is fixed

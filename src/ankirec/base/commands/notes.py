@@ -23,8 +23,9 @@ def sendnotes(verbose):
         api_ver=ankiconfig.get("ankiconnect_api_ver", 6),
     )
     ankiactions.update_anki_open()
-    ankiactions.send_notes_to_anki()
-    success_message("Sent notes")
+    result = ankiactions.send_notes_to_anki()
+    if result.get("result", 0) == 200:
+        success_message("Sent notes")
 
 
 @notes.command(name="open")

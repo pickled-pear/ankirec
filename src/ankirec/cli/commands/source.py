@@ -1,14 +1,16 @@
 import click
 from rich.console import Console
 
-from ..helpers import success_message, run_action
+from ..alias_group import AliasedGroup
+
+from ...base.helpers import success_message, run_action
 from ...sources.source_manager import Sources, Source
 from ...sources.source_tree import source_tree_rich
 from .sync import sync
 
 
 
-@click.group
+@click.group(cls=AliasedGroup)
 def source():
     """Manage the source options"""
 
@@ -16,7 +18,7 @@ def source():
 source.add_command(sync)
 
 
-@source.command(name="ls")
+@source.command(name="ls", aliases=["list", "l"])
 @click.option("--folder", default="root", help="Folder to show. Root by default")
 def list_sources(folder: str):
     """Shows the source tree, with the active source marked"""
@@ -28,20 +30,20 @@ def list_sources(folder: str):
     Console().print(source_tree_rich(top, sources.selected_id))
 
 
-@source.command(name="current")
+@source.command(name="current", aliases=["c"])
 def current_source():
     """Shows the active source"""
     selected = Sources().selected
     click.echo(selected.path if selected else "No active source")
 
 
-@source.command(name="open")
+@source.command(name="open", aliases=["o"])
 def open_sources():
     """Opens the source json in the default text editor"""
     Sources().open_json_file()
 
 
-@source.command(name="add")
+@source.command(name="add", aliases=["a"])
 @click.argument("name")
 @click.argument("folder")
 @click.argument("item_type", type=click.Choice(["source", "folder"], case_sensitive=False))
@@ -51,7 +53,7 @@ def add_source(name: str, folder: str, item_type: str):
     success_message("Added!")
 
 
-@source.command(name="move")
+@source.command(name="move", aliases=["mv"])
 @click.argument("path")
 @click.argument("new_folder")
 def move_source(path: str, new_folder: str):
@@ -69,7 +71,7 @@ def rename_source(path: str, new_name: str):
     success_message(f"Renamed to {item.path}")
 
 
-@source.command(name="delete")
+@source.command(name="delete", aliases=["rm", "remove"])
 @click.argument("path")
 def delete_object(path: str):
     """Deletes the item at PATH. Deleting a folder deletes all children"""
@@ -77,7 +79,7 @@ def delete_object(path: str):
     success_message(f"Deleted {item.name}")
 
 
-@source.command(name="set")
+@source.command(name="set", aliases="s")
 @click.argument("path", required=False)
 @click.option("--include-archived", is_flag=True, default=False, help="Allow selecting sources inside archive folders")
 @click.option("--show-archived", is_flag=True, default=False, help="Expand archive folders in the picker")

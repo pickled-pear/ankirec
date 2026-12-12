@@ -3,8 +3,10 @@ import json
 from rich.tree import Tree
 from rich import print
 
-from ..config import Config
-from ..firebase_sync import FirebaseStore, SyncError
+from ..alias_group import AliasedGroup
+
+from ...base.config import Config
+from ...base.firebase_sync import FirebaseStore, SyncError
 from ...sources.source_manager import Sources
 from ...sources.source_tree import source_tree_rich
 
@@ -46,7 +48,7 @@ def build_tree_dict(data: dict, branch: Tree) -> Tree:
 
     return branch
 
-@click.group
+@click.group(cls=AliasedGroup)
 def sync():
     """Handles syncing the sources with firebase if desired"""
 
@@ -59,7 +61,7 @@ def toggle_sync():
     click.echo(f"Sync set to {sync_value}")
     cfg.set_value("general.sources_sync", sync_value)
 
-@sync.command(name="login")
+@sync.command(name="login", aliases=["signin"])
 @click.argument("email")
 def firebase_login(email):
     """Logs in to firebase"""
@@ -90,7 +92,7 @@ def firebase_signup(email):
     except SyncError as e:
         raise _friendly(e)
 
-@sync.command(name="logout")
+@sync.command(name="logout", aliases=["signout"])
 def firebase_logout():
     """Logs out of firebase locally"""
     FirebaseStore().sign_out()
@@ -131,7 +133,7 @@ def firebase_pull(confirm):
     else:
         click.echo("Not confirmed so no changes. Use --confirm to confirm")
 
-@sync.command(name="status")
+@sync.command(name="status", aliases=["whoami"])
 def status_check():
     """Check if you are signed in"""
     store = FirebaseStore()
@@ -140,7 +142,7 @@ def status_check():
     else:
         click.echo(f"Not signed in. Use ankirec source sync login to sign in.")
 
-@sync.command(name="check-cloud")
+@sync.command(name="db", aliases=["cloud", "check-cloud"])
 def show_json():
     """Reads the db saved sources.json to compare to the local copy"""
     store = get_store()

@@ -2,11 +2,11 @@ import click
 from pathlib import Path
 import sys
 
+from .alias_group import AliasedGroup
 from .commands.record import record
 from .commands.notes import notes
 from .commands.source import source
 from .commands.config import config
-
 
 def verify_location_safety():
     r"""Checks the script is not run in an unsafe folder, eg C:\Windows"""
@@ -34,14 +34,14 @@ def verify_location_safety():
         raise click.UsageError(f"Bad working directory: {cwd}")
 
 
-@click.group
+@click.group(cls=AliasedGroup)
 @click.version_option()
 def cli():
     """The main function that starts the tool"""
     verify_location_safety()
 
-
-cli.add_command(record)
-cli.add_command(notes)
-cli.add_command(source)
-cli.add_command(config)
+# can add aliases inside subcommands too
+cli.add_command(record, aliases=["start", "st", "rec", "r"])
+cli.add_command(notes, aliases=["note", "n"])
+cli.add_command(source, aliases=["sources", "src"])
+cli.add_command(config, aliases=["conf", "cfg"])

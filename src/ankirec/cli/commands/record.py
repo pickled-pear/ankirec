@@ -1,7 +1,7 @@
 import click
 
-from ..listeners import ListenerManager, RecordListener, AbortRecordListener
-from ..context import verbose_mode
+from ...base.listeners import ListenerManager, RecordListener, AbortRecordListener
+from ...base.context import verbose_mode
 
 
 @click.command(name="record")

@@ -1,13 +1,14 @@
 import click
 import json
 
-from ..config import Config
-from ..context import verbose_mode
-from ..helpers import success_message
+from ..alias_group import AliasedGroup
+from ...base.config import Config
+from ...base.context import verbose_mode
+from ...base.helpers import success_message
 from ...anki.anki import AnkiconnectActions, NotesJson
 
 
-@click.group
+@click.group(cls=AliasedGroup)
 def notes():
     """Manages saved notes"""
 
@@ -28,12 +29,12 @@ def sendnotes(verbose):
         success_message("Sent notes")
 
 
-@notes.command(name="open")
+@notes.command(name="open", aliases=["o"])
 def open_notes_json():
     """Opens the notes json file for inspection"""
     NotesJson().open_json_file()
 
-@notes.command(name="ls")
+@notes.command(name="ls", aliases=["list", "l"])
 def list_notes():
     """Lists all notes in notes.json"""
     saved_notes = NotesJson().load()

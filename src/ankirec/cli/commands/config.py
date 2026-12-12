@@ -2,16 +2,17 @@ import copy
 
 import click
 
-from ..config import Config
-from ..helpers import success_message, display_table, run_action, parse_value
+from ..alias_group import AliasedGroup
+from ...base.config import Config
+from ...base.helpers import success_message, display_table, run_action, parse_value
 
 
-@click.group
+@click.group(cls=AliasedGroup)
 def config():
     """View and edit the config"""
 
 
-@config.command(name="ls")
+@config.command(name="ls", aliases=["list", "l"])
 @click.option("--key", help="Specific key to show config for (none by default)")
 def list_config(key):
     """Lists all settings with their current values"""
@@ -31,7 +32,7 @@ def list_config(key):
             display_table(name, cols, rows)
 
 
-@config.command(name="open")
+@config.command(name="open", aliases=["o"])
 def open_config():
     """Opens the config json in the default text editor"""
     Config().open_json_file()
@@ -70,7 +71,7 @@ def reset_to_default(confirm):
         click.echo("Not confirmed so no reset. Use --confirm to confirm")
 
 
-@config.command(name="update")
+@config.command(name="update", aliases=["merge", "u"])
 def update_config_keys():
     """Merges existing config file with any new default keys"""
     current_config = Config()

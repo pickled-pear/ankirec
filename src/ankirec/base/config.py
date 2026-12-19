@@ -52,7 +52,7 @@ class RecordingConfig:
     fps: int
     max_duration: int
     recording_volume_lufs: float
-    ffmpeg_compression_factor: int
+    image_compression_factor: int
     output_image_height_px: int
     sample_rate: int
     bitrate: int

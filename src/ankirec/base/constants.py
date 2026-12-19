@@ -49,7 +49,6 @@ DEFAULT_SETTINGS = {
         "fps": 15,
         "max_duration": 30,
         "recording_volume_lufs": -23,
-        "blocksize":4096,   #higher on slow computers
         "image_compression_factor": 5,
         "output_image_height_px": 540,
         "sample_rate": 48000,

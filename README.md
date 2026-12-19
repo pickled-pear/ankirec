@@ -1,6 +1,6 @@
 # Ankirec
 
-A small command-line tool for making Anki sentence cards while you watch or listen to something.
+A small cli tool for making Anki sentence cards while you watch or listen to something.
 
 ## Overview
 
@@ -11,7 +11,7 @@ Features:
 - Screenshot and audio clip captured automatically for each card
 - TTS audio for the target word
 - Today's date and the current source (what you're watching or reading) filled in for you
-- Works with any Anki note type – you map your fields in the config
+- Works with any Anki note type - you map your fields in the config
 - A tree of sources (folders and items), optionally synced between devices
 - Linux and Windows
 
@@ -22,7 +22,7 @@ Features:
 - Python 3.10+
 - ffmpeg on your path (check with `ffmpeg -version`)
 - Anki with the [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on (Anki needs to be open when sending notes)
-- Optional: an account for syncing sources – see [Syncing sources](#syncing-sources)
+- Optional: an account for syncing sources - see [Syncing sources](#syncing-sources)
 
 On Linux you'll also need `pulseaudio-utils`:
 
@@ -188,8 +188,7 @@ Other settings you might want to change:
 | `anki.tts_voices` | `[]` | TTS voices to choose from, e.g. `af-ZA-AdriNeural` ([full list](https://gist.github.com/BettyJJ/17cbaa1de96235a7f5773b8690a20462)) |
 | `anki.anki_profile` | `User1` | Your Anki profile name (File → Switch Profile in Anki) |
 | `recording.recording_volume_lufs` | `-23` | Target loudness for recorded audio. Something below -18 works well |
-| `recording.blocksize` | `4096` | Audio buffer size. Increase it on slower machines |
-| `recording.image_compression_factor` | `5` | Screenshot compression. 2 is barely noticeable, 10 is quite noticeable |
+| `recording.image_compression_factor` | `5` | Screenshot compression, 1-10. 2 is barely noticeable, 10 is quite noticeable |
 
 ## Project structure
 

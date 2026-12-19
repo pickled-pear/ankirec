@@ -62,7 +62,7 @@ class FlashcardManager(VerboseMixin):
             # if not recording, start recording
             self.combined_recorder.start_recording()
             current_cycle = self.combined_recorder.recording_cycle
-            self._start_abort_timer(recording_cycle=current_cycle, timeout_seconds=30)
+            self._start_abort_timer(recording_cycle=current_cycle, timeout_seconds=Config().get_value("recording.max_duration"))
             return
 
         # stopping

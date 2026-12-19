@@ -66,7 +66,7 @@ class FullRecorder(VerboseMixin):
             fps=rec_config.get("fps", 10),
             max_duration=rec_config.get("max_duration", 30),
             recording_volume_lufs=rec_config.get("recording_volume_lufs", -22),
-            ffmpeg_compression_factor=rec_config.get("image_compression_factor", 6),
+            image_compression_factor=rec_config.get("image_compression_factor", 5),
             output_image_height_px=rec_config.get("output_image_height_px", 960),
             sample_rate=rec_config.get("sample_rate", 48000),
             bitrate=rec_config.get("bitrate_kbps", 48),

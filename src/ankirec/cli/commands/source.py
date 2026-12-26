@@ -98,7 +98,7 @@ def set_source(path: str | None, include_archived: bool, show_archived: bool):
                 "or use --include-archived"
             )
         Console().print(tree)
-        choice = click.prompt("Source number (-1 to return)", type=click.IntRange(1, len(options)))
+        choice = click.prompt("Source number (-1 to return)", type=click.IntRange(-1, len(options)))
         if choice == -1: return
         path = options[choice - 1].full_path
     item = run_action(sources.select, path, include_archived)

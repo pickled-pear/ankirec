@@ -39,7 +39,7 @@ class FlashcardManager(VerboseMixin):
             # recording_cycle changes on every start/stop, so this only aborts the
             # recording that started this timer. abort() is a no-op if it already ended.
             if recording_cycle == self.combined_recorder.recording_cycle:
-                self.combined_recorder.abort()
+                self.combined_recorder.abort(silent=True)
 
         thread = threading.Thread(target=_abort_if_unchanged, daemon=True)
         thread.start()

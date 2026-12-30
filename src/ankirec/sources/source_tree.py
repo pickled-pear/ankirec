@@ -237,8 +237,11 @@ def source_tree_rich(
         return text
 
     def ordered(parent: Folder) -> list[TreeItem]:
-        # Archive folders first, everything else keeps its stored order.
-        return sorted(parent.children, key=lambda c: not is_archive_folder(c))
+        # Archive folders first, then other folders, then sources, each alphabetical.
+        return sorted(
+            parent.children,
+            key=lambda c: (not is_archive_folder(c), not isinstance(c, Folder), c.name.casefold()),
+        )
 
     def fill(branch: Tree, parent: Folder, archived: bool) -> None:
         for child in ordered(parent):
